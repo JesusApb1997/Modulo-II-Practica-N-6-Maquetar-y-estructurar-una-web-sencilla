@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablero Principal - WorldCar</title>
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="assets/styles/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #0a0a0f;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 30px;
+            overflow-x: hidden;
+        }
+        /* Ajustes para scrollbar en iframe */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #121218; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+    </style>
+</head>
+
+<body>
+    <header class="welcome-header">
+        <h1>Hola, Juan</h1>
+        <p>Aquí tienes el estado actual de tu concesionario para hoy, 16 de Abril.</p>
+    </header>
+
+    <!-- Stats Overview -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+            </div>
+            <div class="stat-value">$1,245,000</div>
+            <div class="stat-label">Ingresos Mensuales</div>
+            <div class="stat-trend trend-up">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+                12% vs mes pasado
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </div>
+            <div class="stat-value">48,201</div>
+            <div class="stat-label">Visitas al sitio</div>
+            <div class="stat-trend trend-up">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+                5.4% esta semana
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                    <path d="M3 6h18"></path>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+            </div>
+            <div class="stat-value">142</div>
+            <div class="stat-label">Vehículos en Stock</div>
+            <div class="stat-trend trend-down">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+                -2% inventario bajo
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+            <div class="stat-value">12</div>
+            <div class="stat-label">Ventas hoy</div>
+            <div class="stat-trend trend-up">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+                +3 vs ayer
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts and Visualization -->
+    <div class="charts-container">
+        <div class="chart-card">
+            <h3>Ventas Mensuales (Proyección)</h3>
+            <div style="height: 300px;"><canvas id="salesChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>Marcas más vendidas</h3>
+            <div style="height: 300px;"><canvas id="brandsChart"></canvas></div>
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="data-card">
+        <div class="card-header">
+            <h3>Ventas Recientes</h3>
+            <a href="#" class="view-all-btn">Ver todas las ventas</a>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vehículo</th>
+                        <th>Cliente</th>
+                        <th>Fecha</th>
+                        <th>Precio</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="car-cell">
+                                <img src="assets/Imagenes/corvette.jpg" alt="Corvette" class="car-img">
+                                <span>Chevrolet Corvette</span>
+                            </div>
+                        </td>
+                        <td>Roberto García</td>
+                        <td>15 Abr 2026</td>
+                        <td>$120,500</td>
+                        <td><span class="status-badge status-completed">Completado</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="car-cell">
+                                <img src="assets/Imagenes/@amazingsupercar%20LAMBORGHINI%20HURACAN.jpg"
+                                    alt="Lambo" class="car-img">
+                                <span>Lamborghini Huracán</span>
+                            </div>
+                        </td>
+                        <td>Sofia Martínez</td>
+                        <td>14 Abr 2026</td>
+                        <td>$325,000</td>
+                        <td><span class="status-badge status-pending">Pediente</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="car-cell">
+                                <img src="assets/Imagenes/ferrari_sf90.png" alt="Ferrari" class="car-img">
+                                <span>Ferrari SF90 Stradale</span>
+                            </div>
+                        </td>
+                        <td>Carlos Ruiz</td>
+                        <td>14 Abr 2026</td>
+                        <td>$550,000</td>
+                        <td><span class="status-badge status-completed">Completado</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="car-cell">
+                                <img src="assets/Imagenes/mustang.jpg" alt="Mustang" class="car-img">
+                                <span>Ford Mustang Clásico</span>
+                            </div>
+                        </td>
+                        <td>Ana López</td>
+                        <td>13 Abr 2026</td>
+                        <td>$75,000</td>
+                        <td><span class="status-badge status-cancelled">Cancelado</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Sales Chart
+        const salesCtx = document.getElementById('salesChart').getContext('2d');
+        new Chart(salesCtx, {
+            type: 'line',
+            data: {
+                labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Ventas USD',
+                    data: [800000, 950000, 1100000, 1245000, 1500000, 1400000],
+                    borderColor: '#ffcc00',
+                    backgroundColor: 'rgba(255, 204, 0, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointBackgroundColor: '#ffcc00'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#a0a0a0' } },
+                    x: { grid: { display: false }, ticks: { color: '#a0a0a0' } }
+                }
+            }
+        });
+
+        // Brands Chart
+        const brandsCtx = document.getElementById('brandsChart').getContext('2d');
+        new Chart(brandsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Ford', 'Ferrari', 'Lamborghini', 'Mercedes', 'BMW'],
+                datasets: [{
+                    data: [35, 20, 15, 20, 10],
+                    backgroundColor: ['#ffcc00', '#ff4d4d', '#00e676', '#3399ff', '#ffffff'],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#a0a0a0', usePointStyle: true, padding: 20 } }
+                },
+                cutout: '70%'
+            }
+        });
+    </script>
+</body>
+
+</html>

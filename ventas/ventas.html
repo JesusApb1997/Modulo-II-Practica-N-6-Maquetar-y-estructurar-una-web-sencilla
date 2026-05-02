@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Ventas - WorldCar Premium</title>
+    <!-- CSS (Usando los estilos globales y específicos) -->
+    <link rel="stylesheet" href="../assets/styles/dashboard.css">
+    <link rel="stylesheet" href="../assets/styles/navbar.css">
+    <link rel="stylesheet" href="../assets/styles/ventas.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR (Iframe) -->
+    <iframe src="../navbar/navbar.html"
+        style="width: 100%; height: 80px; border: none; position: fixed; top: 0; left: 0; z-index: 1001;"
+        scrolling="no"></iframe>
+
+    <div class="dashboard-layout">
+        <!-- SIDEBAR (Iframe) -->
+        <iframe src="../sidebar/sidebar.html" class="sidebar" style="border: none; top: 80px;" scrolling="no"></iframe>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="welcome-header">
+                <h1>Reporte de Ventas</h1>
+                <p>Gestión y análisis de transacciones: Crédito, Contado y Efectivo.</p>
+            </header>
+
+            <!-- Stats Overview -->
+            <div class="stats-grid" style="margin-bottom: 30px;">
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: #3399ff;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                    </div>
+                    <div class="stat-value">$450,200</div>
+                    <div class="stat-label">Ventas a Crédito</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--success);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <div class="stat-value">$780,500</div>
+                    <div class="stat-label">Ventas de Contado</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--accent);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <div class="stat-value">$120,300</div>
+                    <div class="stat-label">Cobros en Efectivo</div>
+                </div>
+            </div>
+
+            <!-- Herramientas de búsqueda y Filtros -->
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Buscar por cliente, vehículo o ID de venta...">
+                <select class="search-input" style="flex: 0; min-width: 180px;">
+                    <option value="">Método de Pago</option>
+                    <option value="credito">Crédito</option>
+                    <option value="contado">Contado</option>
+                    <option value="efectivo">Efectivo</option>
+                </select>
+                <button class="export-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Exportar PDF
+                </button>
+            </div>
+
+            <!-- Tabla de Reporte de Ventas -->
+            <div class="data-card">
+                <div class="card-header">
+                    <h3>Listado de Transacciones</h3>
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">Mostrando 4 transacciones recientes</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Vehículo</th>
+                                <th>Cliente</th>
+                                <th>Método</th>
+                                <th>Precio</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="car-cell">
+                                        <img src="../assets/imagenes/ferrari_sf90.png" alt="Ferrari" class="car-img">
+                                        <div>
+                                            <div style="font-weight: 600;">Ferrari SF90 Stradale</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Venta: #V-1024</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Roberto García</td>
+                                <td><span class="method-badge method-credito">Crédito</span></td>
+                                <td>$550,000</td>
+                                <td>15 Abr 2026</td>
+                                <td><span class="status-badge status-completed">Finalizado</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="car-cell">
+                                        <img src="../assets/imagenes/corvette.jpg" alt="Corvette" class="car-img">
+                                        <div>
+                                            <div style="font-weight: 600;">Chevrolet Corvette Z06</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Venta: #V-1025</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Ana López</td>
+                                <td><span class="method-badge method-contado">Contado</span></td>
+                                <td>$124,500</td>
+                                <td>16 Abr 2026</td>
+                                <td><span class="status-badge status-completed">Finalizado</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="car-cell">
+                                        <img src="../assets/imagenes/@amazingsupercar%20LAMBORGHINI%20HURACAN.jpg" alt="Lambo" class="car-img">
+                                        <div>
+                                            <div style="font-weight: 600;">Lamborghini Huracán</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Venta: #V-1026</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Carlos Ruiz</td>
+                                <td><span class="method-badge method-efectivo">Efectivo</span></td>
+                                <td>$325,000</td>
+                                <td>16 Abr 2026</td>
+                                <td><span class="status-badge status-pending">Pendiente</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="car-cell">
+                                        <img src="../assets/imagenes/mustang.jpg" alt="Mustang" class="car-img">
+                                        <div>
+                                            <div style="font-weight: 600;">Ford Mustang Shelby</div>
+                                            <div style="font-size: 0.8rem; color: var(--text-muted);">Venta: #V-1027</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Sofia Martínez</td>
+                                <td><span class="method-badge method-credito">Crédito</span></td>
+                                <td>$95,000</td>
+                                <td>17 Abr 2026</td>
+                                <td><span class="status-badge status-completed">Finalizado</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- FOOTER (Iframe) -->
+            <iframe src="../footer.html" style="width: 100%; height: 80px; border: none; margin-top: 20px;" scrolling="no"></iframe>
+        </main>
+    </div>
+
+</body>
+
+</html>

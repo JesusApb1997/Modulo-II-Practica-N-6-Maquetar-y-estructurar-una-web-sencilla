@@ -1,0 +1,104 @@
+<!-- AQUI TENEMOS EL SIDEBAR, LA CUAL ES UNA BARRA LATERAL EN LA PARTE IZQUIERDA, DE FORMA
+ VERTICAL CON UN MENU DESPLEGABLE PARA NAVEGAR ENTRE LAS DIFERENTES SECCIONES DE LA APLICACIÓN
+ TIENE UN "IFRAME", QUE AYUDA A ABRIRLO DENTRO DEL DASHBOARD, TAMBIEN CONTIENE UN "UL" O MENU 
+ DESPLEGABLE Y UN DISEÑO ACORDE A LA PAGINA -->
+
+<!DOCTYPE 
+html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar</title>
+    <!-- Bootstrap CSS -->
+    <link href="../assets/styles/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS if needed -->
+    <link href="../assets/styles/sidebar.css" rel="stylesheet">
+    <base target="_top">
+</head>
+
+<body>
+    <div class="sidebar bg-dark text-white"
+        style="width: 250px; height: 100vh; position: fixed; top: 0; left: 0; padding-top: 20px;">
+        <h4 class="text-center mb-4">WORLDCAR</h4>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link text-white" href="../tablero.html" target="iframeDashboard" onclick="window.parent.showFrame('iframeDashboard')">
+                    <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+                </a>
+            </li>
+            <!-- <li class="nav-item">
+                <a class="nav-link text-white" href="../inventario/inventario.html" target="_parent">
+                    <i class="fas fa-boxes me-2"></i> Inventario
+                </a>
+            </li> -->
+            <li class="nav-item">
+                <a class="nav-link text-white d-flex justify-content-between align-items-center" href="#tableroSubmenu" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="tableroSubmenu" onclick="window.parent.showFrame('iframeInventario')">
+                    <span><i class="fas fa-th-large me-2"></i> Inventario</span>
+                    <i class="fas fa-chevron-down fa-xs"></i>
+                </a>
+                <div class="collapse" id="tableroSubmenu">
+                    <ul class="nav flex-column ms-3">
+                        <li class="nav-item">
+                            <a class="nav-link text-white-50 py-1" href="../tablero.html" target="iframeDashboard" onclick="window.parent.showFrame('iframeDashboard')" style="font-size: 0.9rem;">
+                                <i class="fas fa-desktop me-2"></i> Tablero
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white-50 py-1" href="../inventario/inventario.html" target="iframeInventario" onclick="window.parent.showFrame('iframeInventario')" style="font-size: 0.9rem;">
+                                <i class="fas fa-arrow-down me-2"></i> Ingreso
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white-50 py-1" href="#" target="_top" style="font-size: 0.9rem;">
+                                <i class="fas fa-arrow-up me-2"></i> Egreso
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white d-flex justify-content-between align-items-center" href="#ventasSubmenu" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="ventasSubmenu" onclick="window.parent.showFrame('iframeVentas')">
+                    <span><i class="fas fa-shopping-cart me-2"></i> Ventas</span>
+                    <i class="fas fa-chevron-down fa-xs"></i>
+                </a>
+                <div class="collapse" id="ventasSubmenu">
+                    <ul class="nav flex-column ms-3">
+                        <li class="nav-item">
+                            <a class="nav-link text-white-50 py-1" href="../ventas/ventas.html" target="iframeVentas" onclick="window.parent.showFrame('iframeVentas')" style="font-size: 0.9rem;">
+                                <i class="fas fa-plus-circle me-2"></i> Nueva Venta
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white-50 py-1" href="#" target="_top" style="font-size: 0.9rem;">
+                                <i class="fas fa-history me-2"></i> Historial
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white" href="#">
+                    <i class="fas fa-chart-bar me-2"></i> Reportes
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white" href="../users/">
+                    <i class="fas fa-users me-2"></i> Usuario
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white" href="#">
+                    <i class="fas fa-cube me-2"></i> Productos
+                </a>
+            </li>
+        </ul>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="../assets/js/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
